@@ -1,4 +1,4 @@
-import { blobStorageConnector } from './fake-blob-storage/index.js'
+import { blobStorageConnector } from '@defra/bng-connectors-lib'
 import constants from './constants.js'
 import { performance } from 'perf_hooks'
 import { ThreatScreeningError } from '@defra/bng-errors-lib'

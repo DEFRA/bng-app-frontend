@@ -1,5 +1,5 @@
 import path from 'path'
-import { blobStorageConnector } from '../../utils/fake-blob-storage/index.js'
+import { blobStorageConnector } from '@defra/bng-connectors-lib'
 import constants from '../../utils/constants.js'
 import { logger } from '@defra/bng-utils-lib'
 
