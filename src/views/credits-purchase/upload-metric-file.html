@@ -1,0 +1,49 @@
+{% extends 'multipart-form-layout.html' %}
+
+{% from "govuk/components/fieldset/macro.njk" import govukFieldset %}
+{% from "govuk/components/file-upload/macro.njk" import govukFileUpload %}
+
+{% set pageHeading = "Upload the statutory biodiversity metric" %}
+{% set termsAndConditions = "https://www.gov.uk/government/publications/statutory-biodiversity-credits-terms-and-conditions" %}
+
+{% block formContent %}
+  <div class="govuk-body">
+    {% if err %}
+      {% include "errorbanner.html" %}
+    {% endif %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        <h1 class="govuk-heading-xl">
+          {{ pageHeading }}
+        </h1>
+
+        <div id="location-upload-hint">
+          <p>You must upload a calculation made using the statutory (official) biodiversity metric tool for the development project. Do not use previous versions of the metric tool (4.0 or before).</p>
+          <p>It must be the same calculation the local planning authority reviewed with the development project's planning application.</p>
+          <p>You can <a href="https://www.gov.uk/guidance/biodiversity-metric-calculate-the-biodiversity-net-gain-of-a-project-or-development" rel="noreferrer noopener" target="__blank">find out more about completing a biodiversity metric calculation (opens in new tab)</a> on <a href="https://www.gov.uk/" rel="noreferrer noopener" target="__blank">GOV.UK.</a></p>
+          <p>The file should be:</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>an XLSM or XLSX</li>
+            <li>no larger than 50MB</li>
+          </ul>
+        </div>
+          {{ govukFileUpload({
+            id: "uploadMetric",
+            name: "uploadMetric",
+            errorMessage: err[0],
+            label: {
+              text: "Upload a file"
+            }
+          }) }}
+          
+          {{ govukButton({
+            text: "Upload",
+            attributes: {
+              id: "Upload-File",
+              "data-testid": "continue"
+            }
+          }) }}
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,65 @@
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+        {% if preHeading %}
+        <span class="govuk-caption-l">{{ preHeading }}</span>
+        {% endif %}
+        {{ govukFieldset({
+            legend: {
+                text: pageHeading,
+                classes: "govuk-fieldset__legend--l",
+                isPageHeading: true
+            }
+        }) }}
+        {% if fileSize !== null%}
+            {% set fileName = "<a download id = 'document-download' href='./" + downloadUrl + "'>" + filename + "</a>, <span id = 'filesize'>" + fileSize + "</span>" %}
+        {% endif %}
+        {{ govukSummaryList({
+            rows: [
+                {
+                    key: {
+                    text: "File added",
+                    classes: "app-summary-list__key--narrow",
+                    classes: "govuk-!-width-one-quarter"
+                    },
+                    value: {
+                        html: fileName
+                    }
+                }
+            ]
+        }) }}
+        {{ govukRadios({
+            idPrefix: prefix,
+            name: name,
+            id: id,
+            fieldset: {
+                legend: {
+                    text: "Is this the correct file?",
+                    classes: "govuk-fieldset__legend--m"
+                }
+            },
+            errorMessage: err[0],
+            items: [
+                {
+                    value: "yes",
+                    text: checkUploadCorrectYesText or 'Yes',
+                    id: "check-upload-correct-yes",
+                    checked: yesSelection
+                },
+                {
+                    value: "no",
+                    text: checkUploadCorrectNoText or 'No, upload a different file',
+                    id: "check-upload-correct-no",
+                    checked: noSelection
+                }
+            ]
+        }) }}
+
+        {{ govukButton({
+            text: 'Save and continue',
+            attributes: {
+                id: "continue",
+                "data-testid": "continue"
+            }
+        }) }}
+    </div>
+</div>
