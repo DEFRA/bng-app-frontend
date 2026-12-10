@@ -11,4 +11,3 @@ coverage
 tsconfig.tsbuildinfo
 .env
 public
-keys
