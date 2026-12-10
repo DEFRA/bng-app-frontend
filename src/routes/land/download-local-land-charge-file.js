@@ -1,5 +1,5 @@
 import path from 'path'
-import { blobStorageConnector } from '@defra/bng-connectors-lib'
+import { blobStorageConnector } from '../../utils/fake-blob-storage/index.js'
 import constants from '../../utils/constants.js'
 
 const downloadLocalLandChargeFile = async (request, h) => {
