@@ -13,19 +13,18 @@ ARG PORT_DEBUG
 ENV PORT=${PORT}
 EXPOSE ${PORT} ${PORT_DEBUG}
 
-COPY --chown=node:node --chmod=755 package*.json .npmrc ./
-RUN npm ci
+COPY --chown=node:node --chmod=755 package*.json ./
+RUN npm install
 COPY --chown=node:node --chmod=755 . .
-# .npmrc turns off install scripts, so the webapp's postinstall build doesn't run: build here instead
-RUN npm run build
+RUN npm run build:frontend
 
-CMD [ "npm", "run", "start:dev" ]
+CMD [ "npm", "run", "docker:dev" ]
 
 FROM development AS production_build
 
 ENV NODE_ENV=production
 
-RUN npm run build
+RUN npm run build:frontend
 
 FROM defradigital/node:${PARENT_VERSION} AS production
 ARG PARENT_VERSION
@@ -39,10 +38,9 @@ USER root
 RUN apk add --no-cache curl
 USER node
 
-COPY --from=production_build /home/node/package*.json /home/node/.npmrc ./
-COPY --from=production_build /home/node/dirname.cjs ./
+COPY --from=production_build /home/node/package*.json ./
 COPY --from=production_build /home/node/src ./src/
-COPY --from=production_build /home/node/public ./public/
+COPY --from=production_build /home/node/.public/ ./.public/
 
 RUN npm ci --omit=dev
 
