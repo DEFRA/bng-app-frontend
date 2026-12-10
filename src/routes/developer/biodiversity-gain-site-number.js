@@ -1,66 +1,11 @@
 import constants from '../../utils/constants.js'
-import { BACKEND_API } from '../../utils/config.js'
 import { deleteBlobFromContainers } from '../../utils/azure-storage.js'
-import wreck from '@hapi/wreck'
 
-const getGainSiteApiUrl = bgsNumber => {
-  const url = new URL(`${BACKEND_API.BASE_URL}gainsite/${bgsNumber}`)
-  if (BACKEND_API.CODE_QUERY_PARAMETER) {
-    url.searchParams.set('code', BACKEND_API.CODE_QUERY_PARAMETER)
-  }
-  return url
-}
-
-const getStatusErrorMessage = status => {
-  switch (status.toLowerCase()) {
-    case 'active':
-      return 'This gain site registration is not complete - wait until you have confirmation.'
-    case 'rejected':
-      return 'This reference is for a rejected application - enter a reference for an approved gain site.'
-    case 'removed':
-    case 'internally-removed':
-      return 'This reference is for a gain site which is no longer registered.'
-    case 'inactive':
-      return 'This reference is for a gain site which has been withdrawn from registration.'
-    default:
-      return 'There was a problem checking your gain site reference - please try again later.'
-  }
-}
-
+// DEMO: any gain site number is accepted, and Natural England's API is never called.
 const checkBGSNumber = async (bgsNumber, hrefId) => {
-  let errorText
-
-  // Allow a specific mock value for acceptance tests so that we don't need to add test
-  // values to the production system. If mock value is set and matches what is entered,
-  // then don't call API and don't raise an error
-  if (BACKEND_API.MOCK_BGS_FOR_ACCEPTANCE && bgsNumber === BACKEND_API.MOCK_BGS_FOR_ACCEPTANCE) {
-    return null
-  }
-
   if (!bgsNumber.trim()) {
-    errorText = 'Enter your biodiversity gain site number'
-  } else {
-    const gainsiteUrl = getGainSiteApiUrl(bgsNumber)
-
-    try {
-      const { payload } = await wreck.get(gainsiteUrl.href, {
-        json: true,
-        headers: {
-          'Ocp-Apim-Subscription-Key': BACKEND_API.SUBSCRIPTION_KEY
-        }
-      })
-
-      if (payload.gainsiteStatus !== 'Registered') {
-        errorText = getStatusErrorMessage(payload.gainsiteStatus)
-      }
-    } catch (err) {
-      errorText = 'The gain site reference was not recognised - enter a reference for an approved gain site.'
-    }
-  }
-
-  if (errorText) {
     return [{
-      text: errorText,
+      text: 'Enter your biodiversity gain site number',
       href: hrefId
     }]
   }
