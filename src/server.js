@@ -8,7 +8,6 @@ import router from './plugins/router.js'
 import errorPages from './plugins/error-pages.js'
 import logging from './plugins/logging.js'
 import session from './plugins/session.js'
-import cache from './plugins/cache.js'
 import header from './plugins/header.js'
 import answerIdHandler from './plugins/answer-id-handler.js'
 import onPreHandler from './plugins/on-pre-handler.js'
@@ -28,8 +27,7 @@ const createServer = async options => {
             abortEarly: false
           }
         }
-      },
-      cache
+      }
     },
     ...options
   }
