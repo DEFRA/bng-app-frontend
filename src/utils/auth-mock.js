@@ -1,7 +1,5 @@
 // Adds mocked functions to the authentication util
 import crypto from 'crypto'
-import constants from './constants.js'
-import { SERVICE_HOME_URL } from './config.js'
 
 const authMock = (auth) => {
   auth.getAuthenticationUrl = () => {
@@ -31,15 +29,6 @@ const authMock = (auth) => {
       account: token
     })
     return token
-  }
-
-  // Go straight to the signed out page, where Defra ID would send the user after logging out
-  auth.getLogoutUrl = (applicationType = null) => {
-    const signedOutUrl = new URL(`${SERVICE_HOME_URL}${constants.routes.SIGNED_OUT}`)
-    if (applicationType) {
-      signedOutUrl.searchParams.append('app', applicationType.toLowerCase())
-    }
-    return signedOutUrl
   }
 }
 
