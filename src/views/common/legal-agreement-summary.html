@@ -1,0 +1,127 @@
+{% from "common/generate-summary-list-macro.njk" import generateSummaryList %}
+{% set rowList = [] %} 
+{% set habitatPlanIncludedLegalAgreement = habitatPlanIncludedLegalAgreementYesNo == 'No' %}
+{% set isLegalAgreementTypeS106Type = legalAgreementType == 'Planning obligation (section 106 agreement)' %}
+{% set isLegalAgreementTypeConservationType = legalAgreementType == 'Conservation covenant' %}
+{% set classHidden = hideClass(true) %} 
+{% set lc_legalAgreementType = legalAgreementType | lower %}
+{% set cap_anyOtherLO = anyOtherLO | capitalize %}
+{% set isOtherLandowners = cap_anyOtherLO == 'Yes' %}
+
+{% 
+    set rowList = [
+    {
+        'text': 'Type of legal agreement',
+        'value': legalAgreementType,
+        'valueDataTestId': 'legal-agreement-type-value',
+        'valueId': 'add-legal-agreement-type-value',
+        'href': hrefPath + '/change-type-legal-agreement',
+        'visuallyHiddenText':  ' type of legal agreement',
+        'classes': '',
+        'show':true
+    },
+    {
+        'text': legalAgreementType +' '+ legalAgreementFileHeaderPrefix+ ' uploaded',
+        'value': legalAgreementFileNames,
+        'valueDataTestId': 'legal-agreement-file-name-value',
+        'valueId': 'add-legal-agreement-file-value',
+        'href': hrefPath + '/check-you-added-all-legal-files',
+        'visuallyHiddenText': ' ' + legalAgreementType,
+        'classes': '',
+        'show':true
+    },
+    {
+        'text': 'Responsible body',
+        'value': responsibleBodies,
+        'valueDataTestId': 'legal-agreement-responsible-bodies-value',
+        'valueId': 'add-legal-agreement-responsible-bodies-value',
+        'href': hrefPath + '/check-responsible-bodies',
+        'visuallyHiddenText':  ' responsible body',
+        'classes': '',
+        'show':isLegalAgreementTypeConservationType
+    },
+    {
+        'text': 'Local planning authority',
+        'value': localPlanningAuthorities,
+        'valueDataTestId': 'local-planning-authorities',
+        'valueId': 'add-local-planning-authorities',
+        'href': hrefPath + '/check-planning-authorities',
+        'visuallyHiddenText':  ' local planning authority',
+        'classes': '',
+        'show':isLegalAgreementTypeS106Type
+    },
+    {
+        'text': 'Other landowners or leaseholders on '+lc_legalAgreementType,
+        'value': cap_anyOtherLO,
+        'valueDataTestId': 'any-other-landowner-value',
+        'valueId': 'any-other-landowner-value',
+        'href': hrefPath + '/any-other-landowners',
+        'visuallyHiddenText':  ' other landowners or leaseholders on ' + legalAgreementType,
+        'classes': '',
+        'show':true
+    },
+    {
+        'text': 'Landowner or leaseholder',
+        'value': landowners,
+        'valueDataTestId': 'legal-agreement-landowner-value',
+        'valueId': 'add-legal-agreement-landowner-value',
+        'href': hrefPath + '/check-landowners',
+        'visuallyHiddenText':  ' landowner or leaseholder',
+        'classes': '',
+        'show':isOtherLandowners
+    },
+    {
+        'text': 'Habitat management and monitoring plan included in legal agreement',
+        'value': habitatPlanIncludedLegalAgreementYesNo,
+        'valueDataTestId': 'legal-agreement-habitatplan-type-value',
+        'valueId': 'add-legal-agreement-habitatplan-type-value',
+        'href': hrefPath + '/habitat-plan-legal-agreement',
+        'visuallyHiddenText':  ' habitat management and monitoring plan included in legal agreement',
+        'classes': '',
+        'show':true
+    },
+    {
+        'text': 'Habitat management and monitoring plan uploaded',
+        'value': HabitatPlanFileName,
+        'valueDataTestId': 'habitat-plan-file-name-value',
+        'valueId': 'add-habitat-plan-file-value',
+        'href': hrefPath + '/check-habitat-plan-file',
+        'visuallyHiddenText':  ' habitat management and monitoring plan',
+        'classes': '',
+        'show':habitatPlanIncludedLegalAgreement
+    },
+    {
+        'text': 'Habitat enhancement works start date',
+        'value': HabitatWorksStartDate,
+        'valueDataTestId': 'habitat-works-start-date-value',
+        'valueId': 'add-habitat-works-start-date-value',
+        'href': hrefPath + '/enhancement-works-start-date',
+        'visuallyHiddenText':  ' habitat enhancement works start date',
+        'classes': '',
+        'show':true
+    },
+    {
+        'text': 'Habitat creation and enhancement requirement end date',
+        'value': HabitatWorksEndDate,
+        'valueDataTestId': 'habitat-works-end-date-value',
+        'valueId': 'add-habitat-works-end-date-value',
+        'href': hrefPath + '/habitat-enhancements-end-date',
+        'visuallyHiddenText':  ' habitat creation and enhancement requirement end date',
+        'classes': '',
+        'show':true
+    },
+    {
+        'text': 'Local land charge search certificate file uploaded',
+        'value': localLandChargeFileName,
+        'valueDataTestId': 'local-land-charge-file-name-value',
+        'valueId': 'add-local-land-charge-file-name-value',
+        'href': hrefPath + '/check-local-land-charge-file',
+        'visuallyHiddenText':  ' local land charge search certificate file',
+        'classes': '',
+        'show':showLocalLandCharge
+    } 
+] %}
+{{ generateSummaryList({
+    rows: rowList,
+    classes: 'govuk-!-margin-bottom-9'
+}) }}

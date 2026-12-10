@@ -1,0 +1,104 @@
+{% extends "govuk/template.njk" %}
+
+{% from "govuk/components/accordion/macro.njk"           import govukAccordion %}
+{% from "govuk/components/back-link/macro.njk"           import govukBackLink %}
+{% from "govuk/components/breadcrumbs/macro.njk"         import govukBreadcrumbs %}
+{% from "govuk/components/button/macro.njk"              import govukButton %}
+{% from "govuk/components/character-count/macro.njk"     import govukCharacterCount %}
+{% from "govuk/components/checkboxes/macro.njk"          import govukCheckboxes %}
+{% from "govuk/components/cookie-banner/macro.njk"       import govukCookieBanner %}
+{% from "govuk/components/date-input/macro.njk"          import govukDateInput %}
+{% from "govuk/components/details/macro.njk"             import govukDetails %}
+{% from "govuk/components/error-message/macro.njk"       import govukErrorMessage %}
+{% from "govuk/components/error-summary/macro.njk"       import govukErrorSummary %}
+{% from "govuk/components/fieldset/macro.njk"            import govukFieldset %}
+{% from "govuk/components/file-upload/macro.njk"         import govukFileUpload %}
+{% from "govuk/components/footer/macro.njk"              import govukFooter %}
+{% from "govuk/components/input/macro.njk"               import govukInput %}
+{% from "govuk/components/inset-text/macro.njk"          import govukInsetText %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+{% from "govuk/components/panel/macro.njk"               import govukPanel %}
+{% from "govuk/components/phase-banner/macro.njk"        import govukPhaseBanner %}
+{% from "govuk/components/radios/macro.njk"              import govukRadios %}
+{% from "govuk/components/select/macro.njk"              import govukSelect %}
+{% from "govuk/components/skip-link/macro.njk"           import govukSkipLink %}
+{% from "govuk/components/summary-list/macro.njk"        import govukSummaryList %}
+{% from "govuk/components/table/macro.njk"               import govukTable %}
+{% from "govuk/components/tabs/macro.njk"                import govukTabs %}
+{% from "govuk/components/tag/macro.njk"                 import govukTag %}
+{% from "govuk/components/textarea/macro.njk"            import govukTextarea %}
+{% from "govuk/components/warning-text/macro.njk"        import govukWarningText %}
+
+{% block head %}
+  <link href="{{ assetPath }}/stylesheets/application.css" rel="stylesheet" />
+
+  <!-- Application version: {{ applicationVersion }} -->
+  <link href="{{ assetPath }}/stylesheets/pages/assisted-digital-helpline.css" rel="stylesheet" />
+{% endblock %}
+
+{% block header %}
+  {% include "cookie-banner.html" %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    containerClasses: "govuk-width-container",
+    serviceName: serviceName,
+    serviceUrl: serviceUrl or "/",
+    useTudorCrown: true
+  }) }}
+{% endblock %}
+
+{% block pageTitle %}
+  {% if err %} Error: {% endif %} {{ pageHeading }} {{ titleSuffix }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Beta"
+    },
+    html: 'This is a new service – <a class="govuk-link" href="'
+          + (bannerFeedbackLink or onPageSurveyLink or 'https://defragroup.eu.qualtrics.com/jfe/form/SV_9tnVJvL4YghCqNM')
+          + '" target="_blank" rel="noopener noreferrer">give feedback</a> to help us to improve it.'
+  }) }}
+
+  {% if not hideSigninNav %}
+    {% include "common/signin-nav.html" %}
+  {% endif %}
+
+  <div class="app-save__wrapper">
+    {% if not hideBackLink %}
+    <div class="defra-js-show" hidden>
+      {{ govukBackLink({
+        text: "Back",
+        href: backLink or "#"
+    }) }}
+    
+    </div>
+    {% endif %}
+  </div>
+{% endblock %}
+
+{% block content %}
+  <h1 class="govuk-heading-xl">Default page template</h1>
+{% endblock %}
+
+{% block footer %}
+  {% include "footer.html" %}
+{% endblock %}
+
+{% block bodyEnd %}
+  {# Run JavaScript at end of the <body>, to avoid blocking the initial render. #}
+  <script src="{{ assetPath }}/jquery.js"></script>
+  <script type="module" src="{{ assetPath }}/govuk-frontend.min.js"></script>
+  <script src="{{ assetPath }}/moj/all.js"></script>
+  <script type="module" nonce="{{ nonce }}">
+    import { initAll } from '{{ assetPath }}/govuk-frontend.min.js'
+  
+    initAll()
+  </script>
+    <script nonce="{{ nonce }}">window.MOJFrontend.initAll()
+  </script>
+  <script src="{{ assetPath }}/js/core.js"></script>
+  {% block pageScripts %}
+  {% endblock %}
+{% endblock %}

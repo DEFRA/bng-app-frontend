@@ -1,0 +1,57 @@
+{% extends 'multipart-form-layout.html' %}
+
+{% from "govuk/components/fieldset/macro.njk" import govukFieldset %}
+{% from "govuk/components/file-upload/macro.njk" import govukFileUpload %}
+{% from "govuk/components/details/macro.njk" import govukDetails %}
+{% set pageHeading = "Upload the statutory biodiversity metric calculations for the biodiversity gain site" %}
+
+{% block formContent %}
+  <div class="govuk-body">
+    {% if err %}
+      {% include "errorbanner.html" %}
+    {% endif %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        <h1 class="govuk-heading-l">
+          {{ pageHeading }}
+        </h1>
+        <div id="location-upload-hint">
+          <p>The file should be:</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>an XLSM or XLSX</li>
+            <li>no larger than 50MB</li>
+          </ul>
+        </div>
+          {{ govukFileUpload({
+            id: "uploadMetric",
+            name: "uploadMetric",
+            errorMessage: err[0],
+            label: {
+              text: "Choose file",
+              classes: "govuk-visually-hidden"
+            }
+          }) }}
+
+          {{ govukDetails({
+            summaryText: "What to do if you have no biodiversity metric calculations",
+            text: ("
+            <p>You need to upload completed statutory biodiversity metric calculations for the 
+            biodiversity gain site you want to register.</p>
+            <p>You can <a href='https://www.gov.uk/guidance/biodiversity-metric-calculate-the-biodiversity-net-gain-of-a-project-or-development'>find out more about completing biodiversity metric calculations</a> on GOV.UK.</p>
+            <p>
+              <a class='govuk-link' href='https://www.gov.uk/call-charges'>Find out about call charges</a>
+            </p>
+            ") | safe
+          }) }}
+
+          {{ govukButton({
+            text: "Upload",
+            attributes: {
+              id: "continue",
+              "data-testid": "continue"
+            }
+          }) }}
+      </div>
+    </div>
+  </div>
+{% endblock %}

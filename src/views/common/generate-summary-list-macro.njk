@@ -1,0 +1,98 @@
+{#
+    Macro: generateSummaryList
+    Purpose:
+    This macro creates a summary list component using the GOV.UK Design System's `summary-list` component. The component displays key-value pairs in a table format and provides an optional "Change" link for each row.
+
+    Parameters:
+    - summary: A dictionary containing the configuration and data for the summary list. The key attribute is `rows` which contains an array of individual row configurations.
+
+    Row Configuration:
+    Each row configuration can have the following attributes:
+    - text: The key or label of the row (left column).
+    - value: The value of the key (right column).
+    - valueDataTestId: Data test id for testing the value.
+    - id: id for identifying the value.
+    - href: URL for the "Change" action.
+    - visuallyHiddenText: Visually hidden text for the "Change" action for screen readers.
+    - actionClasses: Classes applied to the "Change" action.
+    - classes: Additional classes applied to the row.
+    - error: Boolean flag to indicate if there's an error related to the row.
+    - show: Boolean flag to determine if the row should be displayed.
+    - subList: Boolean flag to indicate value should be rendered as a sublist.
+
+#}
+{% macro generateSummaryList(summary) %}
+    {% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+    {% set rows = [] %}
+    {% for item in summary.rows %}
+        {# Default classes for each row, can be overridden #}
+        {% set classes = item.classes | default('govuk-!-margin-bottom-7') %}
+
+        {# Handle error message class if error flag is set #}
+        {% set errorHtmlAttribute = '' %}
+        {% if item.error %}
+            {% set errorHtmlAttribute = 'class="govuk-error-message"' %}
+        {% endif %}
+
+        {% set idAttribute = '' %}
+        {% if item.valueId %}
+            {% set idAttribute = 'id="' + item.valueId + '"' %}
+        {% endif %}
+
+        {% set dataTestIdAttribute = '' %}
+        {% if item.valueDataTestId %}
+            {% set dataTestIdAttribute = 'data-testid="' + item.valueDataTestId + '"' %}
+        {% endif %}
+
+        {# Only process rows which are flagged for display #}
+        {% if item.show == true %}
+            {# Set the value HTML #}
+            {% if item.subList == true %}
+                {% set valueHtml %}
+                    {% include "common/summary-sub-list.html" %}
+                {% endset %}
+            {% else %}
+                {% set valueHtml %}
+                    <span {{ idAttribute | safe }} {{ dataTestIdAttribute | safe }} {{errorHtmlAttribute}}>{{item.value | safe}}</span>
+                {% endset %}
+            {% endif %}
+            {# Construct each row and append to rows array #}
+            {% if item.noAction == true %}
+                {% set rows = (rows.push({
+                    key: {
+                        text: item.text
+                    },
+                    value: {
+                        html: valueHtml
+                    },
+                    classes: classes
+                }), rows) %}
+            {% else %}
+                {% set rows = (rows.push({
+                    key: {
+                        text: item.text
+                    },
+                    value: {
+                        html: valueHtml
+                    },
+                    actions: {
+                        items: [
+                            {
+                                href: (item.href + '?journey-start-answer-id=' + item.valueId if item.valueId else item.href),
+                                text: 'Change',
+                                visuallyHiddenText: item.visuallyHiddenText,
+                                classes: item.actionClasses
+                            }
+                        ]
+                    },
+                    classes: classes
+                }), rows) %}
+            {% endif %}
+        {% endif %}
+    {% endfor %}
+
+    {{ govukSummaryList({
+        rows: rows,
+        classes: summary.classes
+    }) }}
+{% endmacro %}

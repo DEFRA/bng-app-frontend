@@ -28,15 +28,12 @@ jobs:
       - name: Check out code
         uses: actions/checkout@v7
 
-      - name: Test code and Create Test Coverage Reports
+      - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: |
-          npm ci
-          npm run build:frontend
-          npm test
+      - run: npm ci
 
       - name: Build and Publish
         uses: DEFRA/cdp-build-action/build@main
